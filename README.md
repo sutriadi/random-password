@@ -19,7 +19,3 @@ Passwords are generated in the browser with the Web Crypto API (`crypto.getRando
 The website source is maintained on the [`website` branch](https://github.com/sutriadi/random-password/tree/website).
 
 To publish with GitHub Pages, open **Settings → Pages**, select **Deploy from a branch**, choose **website** and **/(root)**, then save.
-
-## License
-
-Unless otherwise stated, the source code in this repository is provided under the MIT License.
