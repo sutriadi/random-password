@@ -169,7 +169,7 @@
     try {
       generated = Array.from({ length: count }, () => makePassword(alphabet, length, prefix, suffix));
       renderPasswords();
-      setMessage(count + ' ' + (language === 'id' ? (count === 1 ? 'kata sandi' : 'kata sandi') : (count === 1 ? 'password' : 'passwords')) + ' ' + (count === 1 ? t('generatedOne') : t('generatedMany')));
+      setMessage(language === 'id' ? count + ' kata sandi berhasil dibuat dengan aman di browser ini.' : count + ' ' + (count === 1 ? 'password' : 'passwords') + ' generated securely in this browser.');
     } catch {
       generated = [];
       renderPasswords();
