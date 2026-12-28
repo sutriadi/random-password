@@ -7,7 +7,7 @@
   --white: #ffffff;
   --muted: #687184;
   --line: #e4e7ec;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Kripa', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; color: var(--black); background: #f6f7f9; }
