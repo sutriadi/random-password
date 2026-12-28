@@ -1,78 +1,84 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14213d">
-  <meta name="description" content="Generate strong random passwords locally in your browser.">
+  <meta name="description" content="Buat kata sandi acak yang kuat langsung di browser. Generate strong random passwords locally in your browser.">
   <title>Random Password Generator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kripa:wght@100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=1.0.2">
-  <script src="assets/js/app.js?v=1.0.0" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=1.0.3">
+  <script src="assets/js/app.js?v=1.0.1" defer></script>
 </head>
 <body>
   <main class="page">
     <header class="site-header">
-      <a class="brand" href="./" aria-label="Random Password Generator home">
+      <a class="brand" href="./" aria-label="Beranda Random Password Generator">
         <span class="brand-mark" aria-hidden="true">R</span>
         <span>Random Password</span>
       </a>
-      <span class="local-label"><span class="status-dot"></span> Generated locally</span>
+      <div class="header-actions">
+        <span class="local-label"><span class="status-dot"></span><span data-i18n="local">Dibuat secara lokal</span></span>
+        <div class="language-switch" role="group" aria-label="Pilih bahasa">
+          <button type="button" class="language-button active" data-language="id" aria-pressed="true">ID</button>
+          <button type="button" class="language-button" data-language="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
     </header>
 
     <section class="intro">
-      <p class="eyebrow">SECURE BY DESIGN</p>
-      <h1>Create a <span>strong password.</span></h1>
-      <p class="intro-copy">Build random passwords in your browser. Your passwords are never sent to a server.</p>
+      <p class="eyebrow" data-i18n="eyebrow">AMAN SEJAK AWAL</p>
+      <h1><span data-i18n="headline">Buat kata sandi yang</span> <span data-i18n="headlineAccent">kuat.</span></h1>
+      <p class="intro-copy" data-i18n="intro">Buat kata sandi acak langsung di browser. Kata sandi Anda tidak pernah dikirim ke server.</p>
     </section>
 
     <section class="generator" aria-labelledby="settings-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">CONFIGURATION</p>
-          <h2 id="settings-title">Password settings</h2>
+          <p class="eyebrow" data-i18n="configuration">PENGATURAN</p>
+          <h2 id="settings-title" data-i18n="settings">Pengaturan kata sandi</h2>
         </div>
-        <span class="private-tag"><span aria-hidden="true">✓</span> Private</span>
+        <span class="private-tag"><span aria-hidden="true">✓</span> <span data-i18n="private">Privat</span></span>
       </div>
 
       <fieldset class="character-options">
-        <legend>Characters to include</legend>
-        <label class="option"><input id="lowercase" type="checkbox" checked><span class="custom-check"></span><span><strong>Lowercase</strong><small>a–z</small></span></label>
-        <label class="option"><input id="uppercase" type="checkbox" checked><span class="custom-check"></span><span><strong>Uppercase</strong><small>A–Z</small></span></label>
-        <label class="option"><input id="numbers" type="checkbox" checked><span class="custom-check"></span><span><strong>Numbers</strong><small>0–9</small></span></label>
-        <label class="option"><input id="symbols" type="checkbox" checked><span class="custom-check"></span><span><strong>Symbols</strong><small>!@#$…</small></span></label>
+        <legend data-i18n="characters">Karakter yang disertakan</legend>
+        <label class="option"><input id="lowercase" type="checkbox" checked><span class="custom-check"></span><span><strong data-i18n="lowercase">Huruf kecil</strong><small>a–z</small></span></label>
+        <label class="option"><input id="uppercase" type="checkbox" checked><span class="custom-check"></span><span><strong data-i18n="uppercase">Huruf besar</strong><small>A–Z</small></span></label>
+        <label class="option"><input id="numbers" type="checkbox" checked><span class="custom-check"></span><span><strong data-i18n="numbers">Angka</strong><small>0–9</small></span></label>
+        <label class="option"><input id="symbols" type="checkbox" checked><span class="custom-check"></span><span><strong data-i18n="symbols">Simbol</strong><small>!@#$…</small></span></label>
       </fieldset>
 
       <div class="field-grid">
-        <label class="field"><span>Password count</span><input id="count" type="number" min="1" max="100" value="5" inputmode="numeric"><small>Generate 1 to 100 passwords</small></label>
-        <label class="field"><span>Random part length</span><input id="length" type="number" min="1" max="256" value="20" inputmode="numeric"><small>1 to 256 characters</small></label>
+        <label class="field"><span data-i18n="countLabel">Jumlah kata sandi</span><input id="count" type="number" min="1" max="100" value="5" inputmode="numeric"><small data-i18n="countHint">Buat 1 hingga 100 kata sandi</small></label>
+        <label class="field"><span data-i18n="lengthLabel">Panjang bagian acak</span><input id="length" type="number" min="1" max="256" value="20" inputmode="numeric"><small data-i18n="lengthHint">1 hingga 256 karakter</small></label>
       </div>
 
       <div class="field-grid prefix-grid">
-        <label class="field"><span>Prefix <em>Optional</em></span><input id="prefix" type="text" maxlength="128" placeholder="e.g. ACCT-" autocomplete="off" spellcheck="false"></label>
-        <label class="field"><span>Suffix <em>Optional</em></span><input id="suffix" type="text" maxlength="128" placeholder="e.g. -2026" autocomplete="off" spellcheck="false"></label>
+        <label class="field"><span><span data-i18n="prefix">Awalan</span> <em data-i18n="optional">Opsional</em></span><input id="prefix" type="text" maxlength="128" placeholder="mis. AKUN-" autocomplete="off" spellcheck="false"></label>
+        <label class="field"><span><span data-i18n="suffix">Akhiran</span> <em data-i18n="optional">Opsional</em></span><input id="suffix" type="text" maxlength="128" placeholder="mis. -2026" autocomplete="off" spellcheck="false"></label>
       </div>
 
-      <button id="generate" class="primary-button" type="button"><span aria-hidden="true">✳</span> Generate passwords</button>
-      <p id="message" class="message" role="status" aria-live="polite">Choose your settings, then generate.</p>
+      <button id="generate" class="primary-button" type="button"><span aria-hidden="true">✳</span> <span data-i18n="generate">Buat kata sandi</span></button>
+      <p id="message" class="message" role="status" aria-live="polite" data-i18n="initialMessage">Atur pilihan, lalu buat kata sandi.</p>
     </section>
 
     <section class="results" aria-labelledby="results-title">
       <div class="results-heading">
-        <div><p class="eyebrow">YOUR PASSWORDS</p><h2 id="results-title">Generated results <span id="result-count">0</span></h2></div>
-        <button id="copy-all" class="secondary-button" type="button" disabled>Copy all</button>
+        <div><p class="eyebrow" data-i18n="yourPasswords">KATA SANDI ANDA</p><h2 id="results-title"><span data-i18n="results">Hasil</span> <span data-i18n="generated">generator</span> <span id="result-count">0</span></h2></div>
+        <button id="copy-all" class="secondary-button" type="button" disabled data-i18n="copyAll">Salin semua</button>
       </div>
       <ol id="password-list" class="password-list">
-        <li class="empty-state">Your generated passwords will appear here.</li>
+        <li class="empty-state" data-i18n="empty">Kata sandi yang dibuat akan muncul di sini.</li>
       </ol>
     </section>
 
     <footer class="site-footer">
-      <p><span class="footer-lock" aria-hidden="true">◆</span> Generated on this device using the Web Crypto API.</p>
-      <p>No passwords are uploaded, saved, or tracked.</p>
-      <p>Made by <a class="footer-link" href="https://sutriadi.com/" target="_blank" rel="noopener noreferrer">sutriadi.com</a></p>
+      <p><span class="footer-lock" aria-hidden="true">◆</span> <span data-i18n="deviceCrypto">Dibuat di perangkat ini menggunakan Web Crypto API.</span></p>
+      <p data-i18n="privacyNote">Kata sandi tidak diunggah, disimpan, atau dilacak.</p>
+      <p><span data-i18n="madeBy">Dibuat oleh</span> <a class="footer-link" href="https://sutriadi.com/" target="_blank" rel="noopener noreferrer">sutriadi.com</a></p>
     </footer>
   </main>
 </body>
